@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/*
+  SS HOME BAKE — Balanced dim theme
+  Soft slate base (not too dark, not too light) + burgundy accents
+*/
+:root {
+  --background: #222836;
+  --foreground: #dce3ed;
+
+  /* Surfaces — soft elevated layers (legacy cream-* tokens) */
+  --cream-50: #282e3c;
+  --cream-100: #313848;
+  --cream-200: #3b4354;
+  --cream-300: #4f586c;
+
+  /* Text hierarchy (legacy chocolate-* tokens) */
+  --chocolate-400: #566378;
+  --chocolate-500: #6b7a90;
+  --chocolate-600: #8b99ad;
+  --chocolate-700: #b8c4d4;
+  --chocolate-800: #dce3ed;
+  --chocolate-900: #eef1f6;
+  --chocolate-950: #181c26;
+
+  /* Brand — burgundy / blush (legacy rose-* tokens) */
+  --rose-50: #2e1c26;
+  --rose-100: #3a2430;
+  --rose-200: #4f2f40;
+  --rose-300: #b84a72;
+  --rose-400: #d06288;
+  --rose-500: #dc6d92;
+  --rose-600: #e87a9e;
+  --rose-700: #f08aad;
+  --rose-800: #fcdae8;
+
+  /* Accent highlights (legacy gold-* tokens) */
+  --gold-300: #e892b0;
+  --gold-400: #d973a0;
+  --gold-500: #dc6d92;
+  --gold-600: #b84a72;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-cream-300: var(--cream-300);
+  --color-chocolate-400: var(--chocolate-400);
+  --color-chocolate-500: var(--chocolate-500);
+  --color-chocolate-600: var(--chocolate-600);
+  --color-chocolate-700: var(--chocolate-700);
+  --color-chocolate-800: var(--chocolate-800);
+  --color-chocolate-900: var(--chocolate-900);
+  --color-chocolate-950: var(--chocolate-950);
+  --color-rose-50: var(--rose-50);
+  --color-rose-100: var(--rose-100);
+  --color-rose-200: var(--rose-200);
+  --color-rose-300: var(--rose-300);
+  --color-rose-400: var(--rose-400);
+  --color-rose-500: var(--rose-500);
+  --color-rose-600: var(--rose-600);
+  --color-rose-700: var(--rose-700);
+  --color-rose-800: var(--rose-800);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-cormorant);
+  --shadow-premium: 0 4px 24px -4px rgb(15 20 30 / 0.35),
+    0 12px 48px -12px rgb(15 20 30 / 0.4);
+  --shadow-premium-lg: 0 8px 32px -8px rgb(15 20 30 / 0.4),
+    0 24px 64px -16px rgb(220 109 146 / 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+::selection {
+  background: rgb(220 109 146 / 0.35);
+  color: #fff;
+}
+
+/* Soft ambient — warm slate with burgundy hint */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -15%, rgb(184 74 114 / 0.1), transparent),
+    radial-gradient(ellipse 50% 35% at 100% 20%, rgb(79 88 108 / 0.25), transparent),
+    radial-gradient(ellipse 40% 30% at 0% 70%, rgb(184 74 114 / 0.06), transparent),
+    linear-gradient(180deg, #282e3c 0%, var(--background) 100%);
+}
+
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow-premium);
+}
+
+.shadow-premium-lg {
+  box-shadow: var(--shadow-premium-lg);
+}
+
+.glass-card {
+  background: rgb(49 56 72 / 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--rose-400) 0%, var(--rose-700) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.premium-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.premium-divider::before,
+.premium-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cream-300),
+    transparent
+  );
+}
+
+.premium-divider span {
+  color: var(--rose-500);
+  font-size: 0.5rem;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .motion-safe\:animate-float {
+    animation: none;
+  }
+}
